@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1>Register as Sponsor</h1>
+    <form action="" method="POST">
+        <label for="company_name" class="form-label">Please enter your Company's Name</label>
+        <input type="text" name="company_name" class="form-control">
+
+        <label for="description" class="form-label">Please enter your Company's Description</label>
+        <input type="text" name="description" class="form-control">
+
+        <label for="industry">Choose your Company's Industry:</label>
+        <select id="industry" name ="industry">
+            <option value="manufacturing">Manufacturing</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="energy">Energy</option>
+        </select>
+        <br>
+        
+        <label for="id" class="form-label">Please enter your User Id</label>
+        <input type="text" name="id" class="form-control">
+        
+        <label for="password" class="form-label">Please enter your password</label>
+        <input type="password" name="password" class="form-control">
+
+        <label for="npassword" class="form-label">Please enter your password again</label>
+        <input type="password" name="npassword" class="form-control"><h5></h5>
+        <button class="btn btn-success">Register</button>
+    </form>
+    <a href="/">login</a>    
+{% endblock %}

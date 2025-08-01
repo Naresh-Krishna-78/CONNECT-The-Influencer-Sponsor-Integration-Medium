@@ -1,0 +1,80 @@
+{% extends 'layout.html' %}
+{% block content %}<br>
+{% if user1 %}<br>
+<div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+      <div class="col-md-4">
+        <img src="https://api.dicebear.com/9.x/{{ user1.profile }}/svg?seed={{ user1.name }}" class="img-fluid rounded-start" alt="">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">Sponsor</h5>
+          <p class="card-text">User Id: {{ user1.id }} <br> Company Name:{{ user1.company_name }} <br> Description:{{ user1.description }} 
+            <br> Industry:{{ user1.industry }}</p>
+        </div>
+      </div>
+  </div>
+</div><br>
+{% if campaign %}
+<h1>Ongoing Campaign</h1><br>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for campaign in campaign %}
+      <div class="col">
+          <div class="card">
+              <!--<img src="..." class="card-img-top" alt="...">-->
+              <div class="card-body">
+                  <h5 class="card-title">{{ campaign.product_name }}</h5>
+                  <p class="card-text">
+                      Product Category: {{ campaign.product_category }} <br> 
+                      Campaign Description: {{ campaign.description }} <br> 
+                      Campaign Start Date: {{ campaign.start_date }} <br> 
+                      Number of days Campaign runs: {{ campaign.end_date }} <br> 
+                      Campaign Goals: {{ campaign.goals }} <br>
+                      Campaign Budget: {{ campaign.budget }}<br><br>
+                      <a href="{{ url_for('admin_view_ads', id=campaign.id) }}"><button class="btn btn-secondary">View Ads</button></a>
+                      <a href="{{ url_for('admin_view_progress', id=campaign.id) }}"><button class="btn btn-success">Check Progress</button></a>
+                  </p>
+              </div>
+          </div>
+      </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endif %}
+
+{% if user2 %}<br>
+<div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="https://api.dicebear.com/9.x/{{ user2.profile }}/svg?seed={{ user2.name }}" class="img-fluid rounded-start" alt="">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">Influencer</h5>
+        <p class="card-text">User Id: {{ user2.id }} <br> Name:{{ user2.name }} <br> Platform:{{ user2.platform }} 
+          <br> Followers:{{ user2.reach }} <br> Category:{{ user2.category }} <br> Ratings:{{ user2.rating }}</p>
+      </div>
+    </div>
+  </div>
+</div><br>
+{% if ads %}<br>
+    <h3 class="text-center">Ads By This Influencer</h3><br>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for ad in ads %}
+            <div class="col">
+                <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                <p class="card-text">Influencer id: {{ ad.influencer_id }} <br> 
+                    Request: {{ ad.request }} <br> Payment: {{ ad.payment_promised }} <br> 
+                    Payment Status: {{ ad.status }} <br> Ad Goal: {{ ad.ad_goal }}</p>
+                </div>
+                </div>
+                </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endif %}
+
+{% endblock %}

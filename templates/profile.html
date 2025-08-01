@@ -1,0 +1,164 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% if user3 %}
+<h2>Admin Profile</h2>
+<form action="{{ url_for('change_password') }}" method="POST">
+  <label for="current_password" class="form-label">Please enter your Current Password</label>
+  <input type="password" name="current_password" class="form-control">
+  
+  <label for="new_password" class="form-label">Please enter your New Password</label>
+  <input type="password" name="new_password" class="form-control">
+
+  <label for="mnew_password" class="form-label">Please enter your New Password Again </label>
+  <input type="password" name="mnew_password" class="form-control">
+
+  <button class="btn btn-success">Submit</button>
+</form>
+{% endif %}
+
+{% if user1 %}
+{% if user1.flaged %}<br>
+<div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+      <div class="col-md-4">
+        <img src="https://api.dicebear.com/9.x/{{user1.profile}}/svg?seed={{user1.name}}" class="img-fluid rounded-start" alt="">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">Hi, Influencer</h5>
+          <p class="card-text">User Id: {{ user1.id }} <br> Name:{{ user1.name }} <br> Platform:{{ user1.platform }} 
+            <br> Followers:{{ user1.reach }} <br> Category:{{ user1.category }} <br> Ratings:{{ user1.rating }}</p>
+        </div>
+      </div>
+  </div>
+</div><br>
+<h3>Your account is flagged by the admin.<br> For more details, contact the admin.</h3>
+{% else %}
+    <h1>Profile</h1>
+    <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0">
+          <form method="post" action="{{ url_for('apply') }}">
+            <div class="col-md-4">
+              <img src="https://api.dicebear.com/9.x/{{ user1.profile }}/svg?seed={{ user1.name }}" class="img-fluid rounded-start" alt="">
+              <select id="profile" name="profile">
+                <option value="" selected>Select the style for the image</option>
+                <option value="pixel-art">Pixel-Art</option>
+                <option value="lorelei">Lorelei</option>
+                <option value="avataaars">Avataaars</option>
+                <option value="bottts">Bottts</option>
+                <option value="micah">Micah</option>
+              </select>
+              <button type="submit" class="btn btn-success">Apply</button>
+            </div>
+          </form>          
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">Hi, Influencer</h5>
+              <p class="card-text">User Id: {{ user1.id }} <br> Name:{{ user1.name }} <br> Platform:{{ user1.platform }} 
+                <br> Followers:{{ user1.reach }} <br> Category:{{ user1.category }} <br> Ratings:{{ user1.rating }}</p>
+            </div>
+          </div>
+        </div>
+    </div>
+    <form action="{{ url_for('change_password') }}" method="POST">
+        <label for="platform">Choose your Platform:</label>
+        <select id="platform" name="platform">
+            <option value="youtube">YouTube</option>
+            <option value="instagram">Instagram</option>
+            <option value="x">X</option>
+        </select>
+        <br>
+        <label for="reach" class="form-label">Please enter the count of your follower</label>
+        <input type="number" step="1" name="reach" class="form-control">
+
+        <label for="category">Choose your Category:</label>
+        <select id="category" name="category">
+            <option value="food_review">Food Review</option>
+            <option value="cooking">Cooking</option>
+            <option value="movie_review">Movie Review</option>
+        </select>
+        <br>
+        <label for="current_password" class="form-label">Please enter your Current Password</label>
+        <input type="password" name="current_password" class="form-control">
+        
+        <label for="new_password" class="form-label">Please enter your New Password</label>
+        <input type="password" name="new_password" class="form-control">
+
+        <label for="mnew_password" class="form-label">Please enter your New Password Again</label>
+        <input type="password" name="mnew_password" class="form-control">
+
+        <button class="btn btn-success">Submit</button>
+    </form>
+  {% endif %}
+{% endif %}
+
+{% if user2 %}
+  {% if user2.flaged %}<br>
+    <div class="card mb-3" style="max-width: 540px;">
+      <div class="row g-0">
+        <div class="col-md-4">
+          <img src="https://api.dicebear.com/9.x/{{user2.profile}}/svg?seed={{user2.name}}" class="img-fluid rounded-start" alt="">
+        </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">Hi, Sponsor</h5>
+              <p class="card-text">User Id: {{ user2.id }} <br> Company Name:{{ user2.company_name }} <br> Description:{{ user2.description }} 
+                <br> Industry:{{ user2.industry }}</p>
+            </div>
+          </div>
+      </div>
+    </div><br>
+    <h3>Your account is flagged by the admin.<br> For more details, contact the admin.</h3>
+  {% else %}
+    <h1>Profile</h1>
+    <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0">
+          <form method="post" action="{{ url_for('apply') }}">
+            <div class="col-md-4">
+              <img src="https://api.dicebear.com/9.x/{{ user2.profile }}/svg?seed={{ user2.name }}" class="img-fluid rounded-start" alt="">
+              <select id="profile" name="profile">
+                <option value="" selected>Select the style for the image</option>
+                <option value="pixel-art">Pixel-Art</option>
+                <option value="lorelei">Lorelei</option>
+                <option value="avataaars">Avataaars</option>
+                <option value="bottts">Bottts</option>
+                <option value="micah">Micah</option>
+              </select>
+              <button type="submit" class="btn btn-success">Apply</button>
+            </div>
+          </form>
+          
+            <div class="col-md-8">
+              <div class="card-body">
+                <h5 class="card-title">Hi, Sponsor</h5>
+                <p class="card-text">User Id: {{ user2.id }} <br> Company Name:{{ user2.company_name }} <br> Description:{{ user2.description }} 
+                  <br> Industry:{{ user2.industry }}</p>
+              </div>
+            </div>
+        </div>
+    </div>
+    <form action="{{ url_for('change_password') }}" method="POST">
+        <label for="description" class="form-label">Please update your Company's Description</label>
+        <input type="text" name="description" class="form-control">
+
+        <label for="industry">Update your Company's Industry:</label>
+        <select id="industry" name="industry">
+            <option value="manufacturing">Manufacturing</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="energy">Energy</option>
+        </select>
+        <br>
+        <label for="current_password" class="form-label">Please enter your Current Password</label>
+        <input type="password" name="current_password" class="form-control">
+        
+        <label for="new_password" class="form-label">Please enter your New Password</label>
+        <input type="password" name="new_password" class="form-control">
+
+        <label for="mnew_password" class="form-label">Please enter your New Password Again</label>
+        <input type="password" name="mnew_password" class="form-control">
+
+        <button class="btn btn-success">Submit</button>
+    </form>
+{% endif %}
+{% endif %}
+{% endblock %}

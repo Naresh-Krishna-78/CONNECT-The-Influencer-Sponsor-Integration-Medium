@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1></h1><br><br>
+<div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+        <div class="col-md-4">
+          <img src="https://api.dicebear.com/9.x/{{ user1.profile }}/svg?seed={{ user1.name }}" class="img-fluid rounded-start" alt="">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body">
+            <h5 class="card-title">Sponsor</h5>
+            <p class="card-text">User Id: {{ user1.id }} <br> Company Name:{{ user1.company_name }} <br> Description:{{ user1.description }} 
+              <br> Industry:{{ user1.industry }}</p>
+          </div>
+        </div>
+    </div>
+  </div>
+
+
+
+{% endblock %}

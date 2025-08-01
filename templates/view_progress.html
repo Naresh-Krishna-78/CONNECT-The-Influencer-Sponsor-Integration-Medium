@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block content %}<br>
+<h2>VIEW PROGRESS</h2>
+<label for="file"> <b>Campaign progress: {{ total_progress }}% </b> </label>
+<progress id="file" value="{{ total_progress }}" max="100"> {{ total_progress }} </progress><h3></h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for ad in accepted_ad %}
+        <div class="col">
+            <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                    <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                    <p class="card-text">
+                        Influencer: {{ ad.influencer_name }} <br> 
+                        Request: {{ ad.request }} <br> 
+                        Payment: {{ ad.payment_promised }} <br> 
+                        Payment Status: {{ ad.status }} <br>
+                        <label for="file">Ad progress: {{ ad.ad_progress }}% </label><br>
+                        <progress id="file" value="{{ ad.ad_progress }}" max="100"> {{ ad.ad_progress }} </progress><br>
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div><div>
+      <canvas id="myChart" width="10" height="4"></canvas> <!-- Adjust width and height here -->
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+      const ctx = document.getElementById('myChart').getContext('2d');
+    
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ labels | safe }},
+          datasets: [{
+            label: 'Individual Ad progress',
+            data: {{ data | safe }},
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    </script>
+    
+   
+{% endblock %}
+

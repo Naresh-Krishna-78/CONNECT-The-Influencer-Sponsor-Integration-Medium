@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1></h1><br><br>
+<div class="col">
+    <div class="card">
+        <!--<img src="..." class="card-img-top" alt="...">-->
+            <div class="card-body">
+                <h5 class="card-title">CONTRACT</h5>
+                <p class="card-text">
+                    Influencer: {{ influencer.name }} <br>
+                    Sponsor: {{ sponsor.company_name }} <br>
+                    Product name : {{ contract.campaign_id }} <br> 
+                    Payment Promised: {{ contract.ad_salary }} <br> 
+                    Ad descrption: {{ contract.ad_description }} 
+                </p>
+            </div>
+    </div>
+</div>
+
+{% endblock %}

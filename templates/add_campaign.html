@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1>Add Campaign</h1>
+    <form action="" method="POST">
+        
+        <label for="product_name" class="form-label">Please enter your product name:</label>
+        <input type="text" name="product_name" class="form-control">
+
+        <label for="poduct_category">Choose your Product's Category:</label>
+        <select id="product_category" name ="product_category">
+            <option value="manufacturing">Food</option>
+            <option value="entertainment">Clothes</option>
+            <option value="energy">Stationary</option>
+        </select>
+        <br>
+        
+        <label for="description" class="form-label">Please enter your Campaign's Description:</label>
+        <input type="text" name="description" class="form-control">
+        
+        <label for="start_date" class="form-label">Please enter your Campaign's Starting Date:</label>
+        <input type="date" name="start_date" class="form-control">
+
+        <label for="end_date" class="form-label">Please enter your Campaign's Ending Date:</label>
+        <input type="date" name="end_date" class="form-control">
+
+        <label for="budget" class="form-label">Please enter your Campaign's Budget:</label>
+        <input type="number" name="budget" class="form-control">
+
+        <label for="goals" class="form-label">Please enter your Campaign's Goals:</label>
+        <input type="text" name="goals" class="form-control">
+
+        <label for="visibility">How do you wish your Campaign's visibility should be:</label>
+        <select id="visibility" name ="visibility">
+            <option value="public">public</option>
+            <option value="private">private</option>
+        </select>
+        <br>
+        <button class="btn btn-success">Create</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends 'layout.html' %}
+{% block content %}
+    {% if user1 %}
+        {% if user1.flaged %}
+            <h3>Your account is flagged by the admin. For more details, contact the admin.</h3>
+            <a href="view_message/{{ admin.id }}"><button type="button" class="btn btn-secondary">Contact</button></a>
+        {% else %}<br>
+            <h1>CAMPAIGNS</h1><br>
+            <form action="{{ url_for('campaign_search_influencer') }}" method="POST">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <input type="text" name="search5" class="form-control" placeholder="Campaign Name" aria-label="Campaign Name">
+                    <button class="btn btn-success" type="submit">search</button>
+                  </div>
+                </div>
+            </form>
+            <div class="card-body">
+                <a href="influencer_ad"><button type="button" class="btn btn-secondary">Ad Manager</button></a>
+            </div><br>
+            {% if campaign_search %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card">
+                            <!--<img src="..." class="card-img-top" alt="...">-->
+                            <div class="card-body">
+                                <h5 class="card-title">{{ campaign_search.product_name }}</h5>
+                                <p class="card-text">
+                                    Product Category: {{ campaign_search.product_category }} <br> 
+                                    Campaign Description: {{ campaign_search.description }} <br> 
+                                    Campaign Start Date: {{ campaign_search.start_date }} <br> 
+                                    Number of days Campaign runs: {{ campaign_search.end_date }} <br> 
+                                    Campaign Goals: {{ campaign_search.goals }} <br>
+                                    Campaign Budget: {{ campaign_search.budget }}<br><br>
+                                    <a href="view_company/{{ campaign_search.id }}"><button type="button" class="btn btn-secondary">View Company Profile</button></a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ url_for('influencer_ad_request', id=campaign_search.id) }}" method="POST">
+                                <label for="payment_promised" class="form-label">Please enter the amount you wish to quote:</label>
+                                <input type="number" name="payment_promised" class="form-control" required>
+                                <br>
+                                <button type="submit" class="btn btn-success">Raise Ad Request</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    {% for campaign in campaign %}
+                        <div class="col">
+                            <div class="card">
+                                <!--<img src="..." class="card-img-top" alt="...">-->
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ campaign.product_name }}</h5>
+                                    <p class="card-text">
+                                        Product Category: {{ campaign.product_category }} <br> 
+                                        Campaign Description: {{ campaign.description }} <br> 
+                                        Campaign Start Date: {{ campaign.start_date }} <br> 
+                                        Number of days Campaign runs: {{ campaign.end_date }} <br> 
+                                        Campaign Goals: {{ campaign.goals }} <br>
+                                        Campaign Budget: {{ campaign.budget }}<br><br>
+                                        <a href="view_company/{{ campaign.id }}"><button type="button" class="btn btn-secondary">View Company Profile</button></a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form action="{{ url_for('influencer_ad_request', id=campaign.id) }}" method="POST">
+                                    <label for="payment_promised" class="form-label">Please enter the amount you wish to quote:</label>
+                                    <input type="number" name="payment_promised" class="form-control" required>
+                                    <br>
+                                    <button type="submit" class="btn btn-success">Raise Ad Request</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {% if user2 %}
+        {% if user2.flaged %}
+            <br><br>
+            <h3>Your account is flagged by the admin. <br>For more details, contact the admin.</h3><br>
+            <a href="view_message/{{ admin.id }}"><button type="button" class="btn btn-secondary">Contact</button></a>
+        {% else %}<br>
+            <h2>ONGOING CAMPAIGNS</h2>
+            <div class="card-body">
+                <a href="add_campaign"><button type="button" class="btn btn-secondary">Add Campaign</button></a>
+            </div><br>
+            <form action="{{ url_for('campaign_search') }}" method="POST">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <input type="text" name="search4" class="form-control" placeholder="Campaign Name" aria-label="Campaign Name">
+                    <button class="btn btn-success" type="submit">search</button>
+                  </div>
+                </div>
+              </form>
+            {% if campaign_search %}
+                    <div class="card">
+                        <!--<img src="..." class="card-img-top" alt="...">-->
+                        <div class="card-body">
+                            <h5 class="card-title">{{ campaign_search.product_name }}</h5>
+                            <p class="card-text">
+                                Product Category: {{ campaign_search.product_category }} <br> 
+                                Campaign Description: {{ campaign_search.description }} <br> 
+                                Campaign Start Date: {{ campaign_search.start_date }} <br> 
+                                Number of days Campaign runs: {{ campaign_search.end_date }} <br> 
+                                Campaign Budget: {{ campaign_search.budget }} <br>
+                                Campaign Goals: {{ campaign_search.goals }} <br> 
+                                Campaign Visibility: {{ campaign_search.visibility }}
+                            </p>
+                            <a href="ad_request/{{ campaign.id }}"><button type="button" class="btn btn-success">Request Influencer</button></a>
+                                <a href="view_progress/{{campaign.id}}"><button type="button" class="btn btn-secondary">Check Progress</button></a><h5></h5>
+                                <a href="ad/{{ campaign.id }}"><button type="button" class="btn btn-secondary">Ad Manager</button></a>
+                                <a href="edit_campaign/{{ campaign.id }}"><button type="button" class="btn btn-secondary">Edit</button></a>
+                                <a href="delete_campaign/{{ campaign.id }}"><button type="button" class="btn btn-danger">Delete Campaign</button></a>
+                        </div>
+                    </div>
+            {% else %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for campaign in campaign %}
+                    <div class="col">
+                        <div class="card">
+                            <!--<img src="..." class="card-img-top" alt="...">-->
+                            <div class="card-body">
+                                <h5 class="card-title">{{ campaign.product_name }}</h5>
+                                <p class="card-text">
+                                    Product Category: {{ campaign.product_category }} <br> 
+                                    Campaign Description: {{ campaign.description }} <br> 
+                                    Campaign Start Date: {{ campaign.start_date }} <br> 
+                                    Number of days Campaign runs: {{ campaign.end_date }} <br> 
+                                    Campaign Budget: {{ campaign.budget }} <br>
+                                    Campaign Goals: {{ campaign.goals }} <br> 
+                                    Campaign Visibility: {{ campaign.visibility }}
+                                </p>
+                                <a href="ad_request/{{ campaign.id }}"><button type="button" class="btn btn-success">Request Influencer</button></a>
+                                <a href="view_progress/{{campaign.id}}"><button type="button" class="btn btn-secondary">Check Progress</button></a><h5></h5>
+                                <a href="ad/{{ campaign.id }}"><button type="button" class="btn btn-secondary">Ad Manager</button></a>
+                                <a href="edit_campaign/{{ campaign.id }}"><button type="button" class="btn btn-secondary">Edit</button></a>
+                                <a href="delete_campaign/{{ campaign.id }}"><button type="button" class="btn btn-danger">Delete Campaign</button></a>
+            
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <br>
+        {% endif %}
+    {% endif %}
+{% endblock %}

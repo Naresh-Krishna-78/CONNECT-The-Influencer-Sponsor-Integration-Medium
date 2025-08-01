@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% if ads %}<br>
+    <h3 class="text-center">Ads for this Campaign</h3><br>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for ad in ads %}
+            <div class="col">
+                <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                <p class="card-text">Influencer id: {{ ad.influencer_id }} <br> 
+                    Request: {{ ad.request }} <br> Payment: {{ ad.payment_promised }} <br> 
+                    Payment Status: {{ ad.status }} <br> Ad Goal: {{ ad.ad_goal }}</p>
+                </div>
+                </div>
+                </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

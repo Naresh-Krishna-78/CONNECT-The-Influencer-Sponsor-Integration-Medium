@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block content %}<br>
+<h1 id="section2">RAISE AD REQUEST</h1>
+  <form action="{{ url_for('influencer_search',id = campaign_id) }}" method="POST">
+    <div class="mb-3">
+      <div class="input-group">
+        <input type="text" name="search2" class="form-control" placeholder="Influencer Name" aria-label="Influencer Name">
+        <button class="btn btn-success" type="submit">search</button>
+      </div>
+    </div>
+  </form>
+{% if influencer_search %}
+<div class="col">
+    <div class="card">
+    <!--<img src="..." class="card-img-top" alt="...">-->
+    <div class="card-body">
+       <h5 class="card-title">{{ influencer_search.name }}</h5>
+       <p class="card-text">Platform: {{ influencer_search.platform }} <br> 
+        Reach: {{ influencer_search.reach }} <br> Category: {{ influencer_search.category }} <br> 
+        Ratings: {{ influencer_search.rating }} <br> Number of ratings: {{ influencer_search.no_rating }}</p>
+        <a href="initiated_ad_request/{{ influencer_search.id }}/{{ campaign_id }}"><button class="btn btn-success">Request</button></a>
+    </div>
+    </div>
+    
+</div>
+{% else %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for user1 in user1 %}
+        <div class="col">
+            <div class="card">
+            <!--<img src="..." class="card-img-top" alt="...">-->
+            <div class="card-body">
+               <h5 class="card-title">{{ user1.name }}</h5>
+               <p class="card-text">Platform: {{ user1.platform }} <br> 
+                Reach: {{ user1.reach }} <br> Category: {{ user1.category }} <br> 
+                Ratings: {{ user1.rating }} <br> Number of ratings: {{ user1.no_rating }}</p>
+                <a href="initiated_ad_request/{{ user1.id }}/{{ campaign_id }}"><button class="btn btn-success">Request</button></a>
+            </div>
+            </div>
+            
+        </div>
+        
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

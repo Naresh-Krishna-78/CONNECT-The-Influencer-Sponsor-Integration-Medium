@@ -1,0 +1,102 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% if accepted_ad or sponsorsor_ad or influencer_ad %}
+<div>
+    {% if accepted_ad %}
+    <h3 class="text-center">Ongoing ads</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for ad in accepted_ad %}
+            <div class="col">
+                <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                <p class="card-text">
+                    Influencer: {{ ad.influencer_name }} <br> 
+                    Request: {{ ad.request }} <br> 
+                    Payment: {{ ad.payment_promised }} <br> 
+                    Payment Status: {{ ad.status }} <br>  
+                    Ad Goal: {{ ad.ad_goal }} <br>
+                    Delete Request: {{ ad.delete }}<br>
+                    <label for="file">Ad progress: {{ ad.ad_progress }}%</label><br>
+                    <progress id="file" value="{{ ad.ad_progress }}" max="100"> {{ ad.ad_progress }} </progress>
+                </p>
+                <a href="{{ url_for('view_message', id=ad.sponsor_id) }}"><button class="btn btn-secondary">Message</button></a>
+                <a href="{{ url_for('view_contract', id=ad.id) }}"><button class="btn btn-secondary">View Contract</button></a><h5></h5>
+                <form action="{{ url_for('delete_ad', id=ad.id) }}" method="post">
+                    <button type="submit" class="btn btn-danger">Delete Ad</button>
+                </form>
+                </div>
+                </div>
+                <form action="{{ url_for('update_progress', id=ad.id) }}" method="POST">
+                    <label for="update_progress" class="form-label">Please enter the Ad progress in percentage:</label>
+                    <input type="number" name="update_progress" required min="0" max="100" class="form-control">
+                    <br>
+                    <button type="submit" class="btn btn-success">Update Progress</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+<br>
+<div>
+    {% if sponsor_ad %}
+    <h3 class="text-center">Ads requested to you</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for ad in sponsor_ad %}
+            <div class="col">
+                <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                <p class="card-text">
+                    Influencer: {{ ad.influencer_name }} <br> 
+                    Request: {{ ad.request }} <br> 
+                    Payment: {{ ad.payment_promised }} <br> 
+                    Payment Status: {{ ad.status }} <br> 
+                    Ad Goal: {{ ad.ad_goal }} <br>
+                </p>
+                <a href="{{ url_for('view_message', id=ad.sponsor_id) }}"><button class="btn btn-secondary">Message</button></a>
+                <a href="{{ url_for('accept_request', id=ad.id) }}"><button class="btn btn-success">Accept Request</button></a>
+                </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+<br>
+<div>
+    {% if influencer_ad %}
+    <h3 class="text-center">Ads requested by you</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for ad in influencer_ad %}
+            <div class="col">
+                <div class="card">
+                <!--<img src="..." class="card-img-top" alt="...">-->
+                <div class="card-body">
+                <h5 class="card-title">{{ ad.campaign_id }}</h5>
+                <p class="card-text">
+                    Influencer: {{ ad.influencer_name }} <br> 
+                    Request: {{ ad.request }} <br> 
+                    Payment: {{ ad.payment_promised }} <br> 
+                    Payment Status: {{ ad.status }} <br> 
+                    Ad Goal: {{ ad.ad_goal }} <br>
+                </p>
+                <a href="{{ url_for('view_message', id=ad.sponsor_id) }}"><button class="btn btn-secondary">Message</button></a>
+                <a href="/influencer_ad_edit/{{ad.id}}"><button class="btn btn-secondary">Edit</button></a><h5></h5>
+                <form action="{{ url_for('delete_ad', id=ad.id) }}" method="post">
+                    <button type="submit" class="btn btn-danger">Delete Ad</button>
+                </form>
+                </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div><p></p>
+{% else %}<br>
+    <h1>No Ads were created for this Campaign</h1>
+{% endif %}
+{% endblock %}

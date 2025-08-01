@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Message Inbox</h2>
+<h2></h2>
+    {% for message in messages %}
+        {% if message.sender_id == sender.id %}
+        <div class="message sender">
+            <p style="text-align: right;">{{ message.message_content }}</p>
+        </div>
+        {% else %}
+            <div class="message receiver">
+                <p style="text-align: left;">{{ message.message_content }}</p>
+            </div>
+        {% endif %}
+    {% endfor %}
+<div class="fixed-bottom">
+    <form action="{{ url_for('send_message', id=receiver.id) }}" method="POST" class="form-inline">
+        <label for="message_content" class="form-label mr-2"></label>
+        <div class="input-group">
+            <input type="text" name="message_content" class="form-control mr-2" required>
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-success">Send</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+

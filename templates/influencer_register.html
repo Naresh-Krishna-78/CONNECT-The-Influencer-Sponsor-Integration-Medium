@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1>Register as Influencer</h1>
+    <form action="" method="POST">
+        <label for="name" class="form-label">Please enter your Name</label>
+        <input type="text" name="name" class="form-control">
+        
+        <label for="user_id" class="form-label">Please enter your User Id</label>
+        <input type="text" name="user_id" class="form-control">
+
+        <label for="platform">Choose your Platform:</label>
+        <select id="platform" name ="platform">
+            <option value="youtube">You Tube</option>
+            <option value="instagram">Instagram</option>
+            <option value="x">X</option>
+        </select>
+        <br>
+        <label for="reach" class="form-label">Please enter the count of your follower </label>
+        <input type="number" step="1" name="reach" class="form-control">
+
+        <label for="category">Choose your Category:</label>
+        <select id="category" name ="category">
+            <option value="food_review">Food Review</option>
+            <option value="cooking">Cooking</option>
+            <option value="movie_review">Movie Review</option>
+        </select>
+        <br>
+
+        <label for="password" class="form-label">Please enter your password</label>
+        <input type="password" name="password" class="form-control">
+
+        <label for="npassword" class="form-label">Please enter your password again</label>
+        <input type="password" name="npassword" class="form-control"><h5></h5>
+        <button class="btn btn-success">Register</button>
+    </form>
+    <a href="/">login</a>  
+{% endblock %}

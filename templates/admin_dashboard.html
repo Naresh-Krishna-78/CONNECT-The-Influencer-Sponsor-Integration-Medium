@@ -1,0 +1,153 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% if sponsor %}<br>
+  <h1 id="section1">List of Sponsors</h1>
+  <form action="{{ url_for('search_admin_sponsor') }}" method="POST">
+    <div class="mb-3">
+      <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Sponsor Id" aria-label="Sponsor Id">
+        <button class="btn btn-success" type="submit">search</button>
+      </div>
+    </div>
+  </form>
+      {% if sponsor_search %}
+        <table class="table table-dark table-striped">
+          <thead>
+              <tr>
+                <th scope="col">S no.</th>
+                <th scope="col">Sponsor id</th>
+                <th scope="col">Company Name</th>
+                <th scope="col">Company Description</th>
+                <th scope="col">Industry</th>
+                <th scope="col">Flag Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tr>
+              <th scope="row">1</th>
+              <td>{{ sponsor_search.id }}</td>
+              <td>{{ sponsor_search.company_name }}</td>
+              <td>{{ sponsor_search.description }}</td>
+              <td>{{ sponsor_search.industry }}</td>
+              <td>{{ sponsor_search.flaged }}</td>
+              <td><a href="view/{{ sponsor_search.id }}"><button class="btn btn-secondary">view</button></a>
+                <a href="flag/{{ sponsor_search.id }}"><button class="btn btn-danger">Flag</button></a>
+                <a href="unflag/{{ sponsor_search.id }}"><button class="btn btn-success">Unflag</button></a>
+                <a href="view_message/{{ sponsor_search.id }}"><button class="btn btn-secondary">Contact</button></a></td>
+              
+            </tr>
+        </table>
+      {% else %}
+      <table class="table table-dark table-striped">
+          <thead>
+              <tr>
+                <th scope="col">S no.</th>
+                <th scope="col">Sponsor id</th>
+                <th scope="col">Company Name</th>
+                <th scope="col">Company Description</th>
+                <th scope="col">Industry</th>
+                <th scope="col">Flag Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for sponsor in sponsor %}
+              <tr>
+                <th scope="row">{{ loop.index }}</th>
+                <td>{{ sponsor.id }}</td>
+                <td>{{ sponsor.company_name }}</td>
+                <td>{{ sponsor.description }}</td>
+                <td>{{ sponsor.industry }}</td>
+                <td>{{ sponsor.flaged }}</td>
+                <td><a href="view/{{ sponsor.id }}"><button class="btn btn-secondary">view</button></a>
+                  <a href="flag/{{ sponsor.id }}"><button class="btn btn-danger">Flag</button></a>
+                  <a href="unflag/{{ sponsor.id }}"><button class="btn btn-success">Unflag</button></a>
+                  <a href="view_message/{{ sponsor.id }}"><button class="btn btn-secondary">Contact</button></a></td>
+                
+              </tr>
+              {% endfor %}
+            </tbody>
+      </table>
+      {% endif %}
+{% endif %}
+{% if influencer %}<br>
+<h1 id="section2">List of Influencer</h1>
+  <form action="{{ url_for('search_admin_sponsor') }}" method="POST">
+    <div class="mb-3">
+      <div class="input-group">
+        <input type="text" name="search1" class="form-control" placeholder="Influencer Id" aria-label="Influencer Id">
+        <button class="btn btn-success" type="submit">search</button>
+      </div>
+    </div>
+  </form>
+<table class="table table-dark table-striped">
+  {% if influencer_search %}
+        <table class="table table-dark table-striped">
+          <thead>
+            <tr>
+              <th scope="col">S no.</th>
+              <th scope="col">Influencer id</th>
+              <th scope="col">Influencer Name</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Reach</th>
+              <th scope="col">Category</th>
+              <th scope="col">Ratings</th>
+              <th scope="col">No. of Ratings</th>
+              <th scope="col">Flag Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tr>
+            <th scope="row">{{ 1 }}</th>
+            <td>{{ influencer_search.id }}</td>
+            <td>{{ influencer_search.name }}</td>
+            <td>{{ influencer_search.platform }}</td>
+            <td>{{ influencer_search.reach }}</td>
+            <td>{{ influencer_search.category }}</td>
+            <td>{{ influencer_search.rating }}</td>
+            <td>{{ influencer_search.no_rating }}</td>
+            <td>{{ influencer_search.flaged }}</td>
+            <td><a href="view/{{ influencer_search.id }}"><button class="btn btn-secondary">view</button></a>
+              <a href="flag/{{ influencer_search.id }}"><button class="btn btn-danger">Flag</button></a>
+            <a href="unflag/{{ influencer_search.id }}"><button class="btn btn-success">Unflag</button></a>
+            <a href="view_message/{{ influencer_search.id }}"><button  class="btn btn-secondary">Contact</button></a></td>
+          </tr>
+        </table>
+  {% else %}
+            <thead>
+                <tr>
+                  <th scope="col">S no.</th>
+                  <th scope="col">Influencer id</th>
+                  <th scope="col">Influencer Name</th>
+                  <th scope="col">Platform</th>
+                  <th scope="col">Reach</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Ratings</th>
+                  <th scope="col">No. of Ratings</th>
+                  <th scope="col">Flag Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for influencer in influencer %}
+                <tr>
+                  <th scope="row">{{ loop.index }}</th>
+                  <td>{{ influencer.id }}</td>
+                  <td>{{ influencer.name }}</td>
+                  <td>{{ influencer.platform }}</td>
+                  <td>{{ influencer.reach }}</td>
+                  <td>{{ influencer.category }}</td>
+                  <td>{{ influencer.rating }}</td>
+                  <td>{{ influencer.no_rating }}</td>
+                  <td>{{ influencer.flaged }}</td>
+                  <td><a href="view/{{ influencer.id }}"><button class="btn btn-secondary">view</button></a>
+                    <a href="flag/{{ influencer.id }}"><button class="btn btn-danger">Flag</button></a>
+                  <a href="unflag/{{ influencer.id }}"><button class="btn btn-success">Unflag</button></a>
+                  <a href="view_message/{{ influencer.id }}"><button  class="btn btn-secondary">Contact</button></a></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+{% endif %}
+{% endif %}
+{% endblock %}
